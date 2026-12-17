@@ -1,0 +1,37 @@
+<h2>Reporte general</h2>
+
+@if (reporte(); as datos) {
+  <table>
+    <thead>
+      <tr>
+        <th>Concepto</th>
+        <th>Cantidad</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td>Total de rentas</td>
+        <td>{{ datos.totalRentas }}</td>
+      </tr>
+      <tr>
+        <td>Rentas activas</td>
+        <td>{{ datos.rentasActivas }}</td>
+      </tr>
+      <tr>
+        <td>Rentas finalizadas</td>
+        <td>{{ datos.rentasFinalizadas }}</td>
+      </tr>
+      <tr>
+        <td>Total de vehículos</td>
+        <td>{{ datos.totalVehiculos }}</td>
+      </tr>
+      <tr>
+        <td>Vehículos disponibles</td>
+        <td>{{ datos.vehiculosDisponibles }}</td>
+      </tr>
+    </tbody>
+  </table>
+}
+
+<p>{{ mensaje() }}</p>

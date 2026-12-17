@@ -1,0 +1,84 @@
+<h2>Registrar renta</h2>
+
+<form (ngSubmit)="registrar()" #formulario="ngForm">
+
+  <label>Cliente</label>
+  <select name="cliente" [(ngModel)]="clienteId" required>
+    <option [ngValue]="null">Seleccionar cliente</option>
+    @for (c of clientes(); track c.id) {
+      <option [ngValue]="c.id">{{ c.nombreCompleto }}</option>
+    }
+  </select>
+
+  <label>Vehículo disponible</label>
+  <select name="vehiculo" [(ngModel)]="vehiculoId" required>
+    <option [ngValue]="null">Seleccionar vehículo</option>
+    @for (v of vehiculos(); track v.id) {
+      <option [ngValue]="v.id">
+        {{ v.marca }} {{ v.modelo }} - ${{ v.precioDia }} por día
+      </option>
+    }
+  </select>
+
+  <p>Fecha de inicio: Hoy</p>
+
+  <label>Fecha de finalización</label>
+  <input type="date" name="fechaFin"
+         [(ngModel)]="fechaFin" required>
+
+  <button type="submit"
+          [disabled]="formulario.invalid || guardando()">
+    Registrar renta
+  </button>
+
+</form>
+
+<p>{{ mensaje() }}</p>
+
+<h2>Historial de rentas</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Cliente</th>
+      <th>Vehículo</th>
+      <th>Empleado</th>
+      <th>Inicio</th>
+      <th>Fin</th>
+      <th>Devolución</th>
+      <th>Total</th>
+      <th>Estado</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    @for (r of rentas(); track r.id) {
+      <tr>
+        <td>{{ r.cliente.nombreCompleto }}</td>
+        <td>{{ r.vehiculo.marca }} {{ r.vehiculo.modelo }}</td>
+        <td>{{ r.empleado.nombreCompleto }}</td>
+        <td>{{ r.fechaInicio }}</td>
+        <td>{{ r.fechaFin }}</td>
+        <td>{{ r.fechaDevolucion || '-' }}</td>
+        <td>${{ r.total }}</td>
+        <td>{{ r.estado }}</td>
+        <td>
+          @if (r.estado === 'ACTIVA') {
+            <button [disabled]="guardando()"
+                    (click)="devolver(r.id, 'DISPONIBLE')">
+              Devolver disponible
+            </button>
+
+            <button [disabled]="guardando()"
+                    (click)="devolver(r.id, 'MANTENIMIENTO')">
+              Devolver a mantenimiento
+            </button>
+          } @else {
+            -
+          }
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>

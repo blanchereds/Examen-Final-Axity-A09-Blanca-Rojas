@@ -1,0 +1,57 @@
+<h2>Clientes registrados</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Nombre completo</th>
+      <th>Dirección</th>
+      <th>Fecha de nacimiento</th>
+      <th>Teléfono</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    @for (c of clientes(); track c.id) {
+      <tr>
+        <td>{{ c.nombreCompleto }}</td>
+        <td>{{ c.direccion }}</td>
+        <td>{{ c.fechaNacimiento }}</td>
+        <td>{{ c.telefono }}</td>
+        <td>
+          <button (click)="editar(c)">Editar</button>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+<h2>{{ idEditar === null ? 'Registrar cliente' : 'Editar cliente' }}</h2>
+
+<form (ngSubmit)="guardar()" #formulario="ngForm">
+
+  <label>Nombre completo</label>
+  <input name="nombreCompleto" [(ngModel)]="nombreCompleto"
+         required maxlength="100">
+
+  <label>Dirección</label>
+  <input name="direccion" [(ngModel)]="direccion"
+         required maxlength="200">
+
+  <label>Fecha de nacimiento</label>
+  <input type="date" name="fechaNacimiento"
+         [(ngModel)]="fechaNacimiento" required>
+
+  <label>Teléfono</label>
+  <input type="tel" name="telefono" [(ngModel)]="telefono"
+         required maxlength="20">
+
+  <button type="submit" [disabled]="formulario.invalid">
+    Guardar
+  </button>
+
+  <button type="button" (click)="limpiar()">Cancelar</button>
+
+</form>
+
+<p>{{ mensaje() }}</p>

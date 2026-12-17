@@ -1,0 +1,81 @@
+<h2>Catálogo de vehículos</h2>
+
+<label>
+  <input type="checkbox" [(ngModel)]="soloDisponibles">
+  Mostrar solo vehículos disponibles
+</label>
+
+<table>
+  <thead>
+    <tr>
+      <th>Marca</th>
+      <th>Modelo</th>
+      <th>Placas</th>
+      <th>Categoría</th>
+      <th>Precio por día</th>
+      <th>Estado</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    @for (v of filtrarVehiculos(); track v.id) {
+      <tr>
+        <td>{{ v.marca }}</td>
+        <td>{{ v.modelo }}</td>
+        <td>{{ v.placas }}</td>
+        <td>{{ v.categoria.nombre }}</td>
+        <td>${{ v.precioDia }}</td>
+        <td>{{ v.estado }}</td>
+        <td>
+          @if (v.estado !== 'RENTADO') {
+            <button (click)="editar(v)">Editar</button>
+          }
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+<h2>{{ idEditar === null ? 'Registrar vehículo' : 'Editar vehículo' }}</h2>
+
+<form (ngSubmit)="guardar()" #formulario="ngForm">
+
+  <label>Marca</label>
+  <input name="marca" [(ngModel)]="marca" required maxlength="50">
+
+  <label>Modelo</label>
+  <input name="modelo" [(ngModel)]="modelo" required maxlength="50">
+
+  <label>Placas</label>
+  <input name="placas" [(ngModel)]="placas" required maxlength="15">
+
+  <label>Categoría</label>
+  <select name="categoria" [(ngModel)]="categoriaId" required>
+    <option [ngValue]="null">Seleccionar categoría</option>
+    @for (c of categorias(); track c.id) {
+      <option [ngValue]="c.id">{{ c.nombre }}</option>
+    }
+  </select>
+
+  <label>Precio por día</label>
+  <input type="number" name="precioDia"
+         [(ngModel)]="precioDia" min="0.01" step="0.01" required>
+
+  @if (idEditar !== null) {
+    <label>Estado</label>
+    <select name="estado" [(ngModel)]="estado">
+      <option value="DISPONIBLE">Disponible</option>
+      <option value="MANTENIMIENTO">Mantenimiento</option>
+    </select>
+  }
+
+  <button type="submit" [disabled]="formulario.invalid">
+    Guardar
+  </button>
+
+  <button type="button" (click)="limpiar()">Cancelar</button>
+
+</form>
+
+<p>{{ mensaje() }}</p>

@@ -1,0 +1,46 @@
+<h1>Sistema de renta de vehículos</h1>
+
+@if (!nombre()) {
+  <form (ngSubmit)="iniciarSesion()">
+    <h2>Inicio de sesión</h2>
+
+    <label>Número de empleado</label>
+    <input type="text" name="numeroEmpleado"
+           [(ngModel)]="numeroEmpleado" required>
+
+    <label>Contraseña</label>
+    <input type="password" name="password"
+           [(ngModel)]="password" required>
+
+    <button type="submit">Iniciar sesión</button>
+
+    <p class="error">{{ error() }}</p>
+  </form>
+} @else {
+  <h2>Bienvenido, {{ nombre() }}</h2>
+  <button (click)="cerrarSesion()">Cerrar sesión</button>
+  <hr>
+  <nav>
+  <button (click)="seccion.set('vehiculos')">Vehículos</button>
+  <button (click)="seccion.set('clientes')">Clientes</button>
+  <button (click)="seccion.set('rentas')">Rentas</button>
+  <button (click)="seccion.set('reportes')">Reportes</button>
+  </nav>
+
+<hr>
+
+@if (seccion() === 'vehiculos') {
+  <app-vehiculos></app-vehiculos>
+}
+
+@if (seccion() === 'clientes') {
+  <app-clientes></app-clientes>
+}
+@if (seccion() === 'rentas') {
+  <app-rentas></app-rentas>
+}
+
+@if (seccion() === 'reportes') {
+  <app-reportes></app-reportes>
+}
+}

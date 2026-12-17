@@ -1,0 +1,41 @@
+:host {
+  display: block;
+  font-family: Arial, sans-serif;
+  padding: 25px;
+}
+
+h1 {
+  text-align: center;
+  color: #23486a;
+}
+
+form {
+  max-width: 350px;
+  margin: 40px auto;
+  padding: 25px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+}
+
+label, input {
+  display: block;
+  width: 100%;
+}
+
+input {
+  box-sizing: border-box;
+  padding: 8px;
+  margin: 8px 0 16px;
+}
+
+button {
+  background-color: #23486a;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+}
+
+.error {
+  color: red;
+}
