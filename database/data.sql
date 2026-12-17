@@ -26,4 +26,4 @@ INSERT INTO empleados
     telefono, password_hash)
 VALUES
     ('EMP001', 'Carlos Lopez', '1990-03-15',
-    '5500000003', 'pendiente');
+    '5500000003', '$2b$12$o03DQZCfKubPQO9dgpPt5eLunzZ3nkG0h/xjvyXu6yoklZO8mlE8W');
