@@ -2,6 +2,7 @@ package com.axity.rentavehiculos.entity;
 
 import jakarta.persistence.*;
 import java.time.LocalDate;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Entity
 @Table(name = "empleados")
@@ -23,6 +24,7 @@ public class Empleado {
 
     private String telefono;
 
+    @JsonIgnore
     @Column(name = "password_hash")
     private String passwordHash;
 

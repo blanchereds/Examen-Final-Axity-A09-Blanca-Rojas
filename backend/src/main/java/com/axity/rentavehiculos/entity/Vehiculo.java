@@ -2,6 +2,7 @@ package com.axity.rentavehiculos.entity;
 
 import jakarta.persistence.*;
 import java.math.BigDecimal;
+import jakarta.validation.constraints.*;
 
 @Entity
 @Table(name = "vehiculos")
@@ -68,14 +69,26 @@ public class Vehiculo {
         this.estado = estado;
     }
 
+    @NotBlank
+    @Size(max = 50)
     private String marca;
+
+    @NotBlank
+    @Size(max = 50)
     private String modelo;
+
+    @NotBlank
+    @Size(max = 15)
     private String placas;
 
+    @NotNull
     @ManyToOne
     @JoinColumn(name = "categoria_id")
     private Categoria categoria;
 
+    @NotNull
+    @DecimalMin("0.01")
+    @Digits(integer = 8, fraction = 2)
     @Column(name = "precio_dia")
     private BigDecimal precioDia;
 

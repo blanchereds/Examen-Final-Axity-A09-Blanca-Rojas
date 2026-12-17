@@ -2,6 +2,7 @@ package com.axity.rentavehiculos.entity;
 
 import jakarta.persistence.*;
 import java.time.LocalDate;
+import jakarta.validation.constraints.*;
 
 @Entity
 @Table(name = "clientes")
@@ -11,14 +12,22 @@ public class Cliente {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
+    @NotBlank
+    @Size(max = 100)
     @Column(name = "nombre_completo")
     private String nombreCompleto;
 
+    @NotBlank
+    @Size(max = 200)
     private String direccion;
 
+    @NotNull
+    @Past
     @Column(name = "fecha_nacimiento")
     private LocalDate fechaNacimiento;
 
+    @NotBlank
+    @Size(max = 20)
     private String telefono;
 
     public Cliente() {
